@@ -148,10 +148,10 @@ export default function Home() {
           </div>
         </div>
         <div className="bento-streak-row" aria-label="近 7 天学习打卡">
-          {days7.map((d) => {
+          {days7.map((d, idx) => {
             const level = d.answered >= 30 ? 'high' : d.answered >= 10 ? 'mid' : d.answered > 0 ? 'low' : 'none'
             return (
-              <div key={d.key} className="bento-streak-day" title={`${d.key}：已答 ${d.answered} 题`}>
+              <div key={d.key} className={`bento-streak-day ${idx === 6 ? 'is-today' : ''}`} title={`${d.key}：已答 ${d.answered} 题`}>
                 <span className={`bento-streak-bar level-${level}`} />
                 <span className="bento-streak-lbl">{d.weekday}</span>
               </div>

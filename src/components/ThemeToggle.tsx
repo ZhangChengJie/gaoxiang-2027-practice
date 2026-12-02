@@ -41,7 +41,7 @@ function syncThemeColor(theme: Theme) {
     theme === 'dark'
     || (theme === 'system' && window.matchMedia?.('(prefers-color-scheme: dark)').matches)
   const meta = document.querySelector('meta[name="theme-color"]')
-  if (meta) meta.setAttribute('content', isDark ? '#121212' : '#f5f5f5')
+  if (meta) meta.setAttribute('content', isDark ? '#0b0e14' : '#f2f4f8')
 }
 
 export function ThemeToggle() {

@@ -163,7 +163,7 @@ button:focus-visible {
 /* PWA standalone mode - extra padding for status bar */
 @media (display-mode: standalone) {
   .app {
-    padding-top: env(safe-area-inset-top, 20px);
+    padding-top: max(env(safe-area-inset-top, 0px), 12px);
   }
 }
 
@@ -3605,4 +3605,154 @@ html, body {
   .sheet-panel {
     border-radius: 28px;
   }
+}
+
+/* ========================================
+   v4.7: Full-App iOS Liquid Glass & Motion
+   ======================================== */
+:root {
+  --edge-fade-color: #f2f4f8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --edge-fade-color: #0b0e14;
+  }
+}
+
+:root[data-theme="dark"] {
+  --edge-fade-color: #0b0e14;
+}
+
+/* 底部悬浮 TabBar 渐隐雾化托底 */
+body::after {
+  content: '';
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(52px + var(--safe-area-bottom));
+  background: linear-gradient(to top, var(--edge-fade-color) 28%, transparent 100%);
+  pointer-events: none;
+  z-index: 90;
+}
+
+/* iOS 触控与防误选 */
+button,
+.tabbar,
+.chapter-grid-item,
+.chapter-card,
+.mock-entry,
+.option-btn,
+.chip,
+.seg-tab {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* 弹簧弹窗动效 */
+@keyframes backdrop-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes sheet-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(32px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.sheet-backdrop {
+  animation: backdrop-fade-in 0.22s ease-out;
+}
+
+.sheet-panel {
+  overscroll-behavior-y: contain;
+  animation: sheet-slide-up 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 今日打卡柱高亮 */
+.bento-streak-day.is-today .bento-streak-lbl {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.bento-streak-day.is-today .bento-streak-bar.level-none {
+  background: color-mix(in srgb, var(--primary) 20%, var(--progress-track));
+}
+
+.progress-ring-text {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 统一全站子页面液态玻璃与 Squircle 卡片质感 */
+.chapter-card,
+.stats-card,
+.question-card,
+.explanation-card,
+.special-card,
+.wrong-card,
+.essay-card,
+.case-card,
+.weak-card,
+.summary-card,
+.quiz-sheet,
+.sync-card,
+.backup-details {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+}
+
+.option-btn {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: var(--glass-highlight), 0 2px 8px rgba(15, 23, 42, 0.03);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.15s, border-color 0.15s;
+}
+
+.option-btn:active {
+  transform: scale(0.98);
+}
+
+.back-btn,
+.action-btn {
+  border-radius: 12px;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.15s;
+}
+
+.back-btn:active,
+.action-btn:active {
+  transform: scale(0.96);
+}
+
+.directory-search-input,
+.search-input {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  box-shadow: var(--glass-highlight), 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.chip {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), 0 1px 4px rgba(15, 23, 42, 0.03);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.15s;
+}
+
+.chip:active {
+  transform: scale(0.95);
 }
