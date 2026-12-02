@@ -75,8 +75,8 @@ export default function Home() {
     <div className="page home-page">
       <header className="home-header">
         <div className="home-greeting">
+          <span className="home-eyebrow">2705 考期 · 第 {plan.week}/{PLAN_TOTAL_WEEKS} 周</span>
           <h1>高项二轮练习</h1>
-          <p>2027 信息系统项目管理师 · 第 {plan.week}/{PLAN_TOTAL_WEEKS} 周</p>
         </div>
         <div className="home-header-actions">
           <button
@@ -97,75 +97,66 @@ export default function Home() {
         </div>
       </header>
 
-      <section className="home-overview-card" aria-label="学习概览">
-        <div className="home-overview">
-          <div className="home-overview-progress" role="img" aria-label={`章节总进度 ${overall.percent}%，已答 ${overall.done} / ${overall.total} 题`}>
-            <ProgressRing percent={overall.percent} size={44} />
-            <span className="stat-label">总进度</span>
-          </div>
-          <div className="stat-item">
-            <span className="stat-number">{totalStats.answeredCount}</span>
-            <span className="stat-label">已答</span>
-          </div>
-          <div className="stat-item">
-            <span className="stat-number">{totalStats.wrongCount}</span>
-            <span className="stat-label">错题</span>
-          </div>
-          <div className="stat-item">
-            <span className="stat-number">{streak}</span>
-            <span className="stat-label">连学天数</span>
-          </div>
-        </div>
-        <div className="streak-strip" aria-label="近 7 天学习打卡">
-          {days7.map((d) => {
-            const level = d.answered >= 30 ? 'high' : d.answered >= 10 ? 'mid' : d.answered > 0 ? 'low' : 'none'
-            return (
-              <div key={d.key} className="streak-day" title={`${d.key}：已答 ${d.answered} 题`}>
-                <span className={`streak-dot level-${level}`} />
-                <span className="streak-label">{d.weekday}</span>
-              </div>
-            )
-          })}
-        </div>
-      </section>
-
-      <section className="focus-card" aria-labelledby="today-title">
-        <div className="focus-today">
-          <div className="focus-today-info">
+      <section className="hero-today-card" aria-labelledby="today-title">
+        <div className="hero-today-top">
+          <div className="hero-today-copy">
+            <span className="hero-pill">
+              {plan.stage.label}
+              {!plan.isFinished && (plan.daysToCheckpoint === 0 ? ' · 今日验收' : ` · 剩 ${plan.daysToCheckpoint} 天`)}
+            </span>
             <h2 id="today-title">今日任务</h2>
             <p>
               到期错题 {totalStats.dueCount} 题 · 今日已答 {today.answered} 题
               {todayAcc !== null && ` · 正确率 ${todayAcc}%`}
             </p>
           </div>
-          <button type="button" className="action-btn primary focus-start-btn" onClick={() => navigate('/today')}>
-            开始
+          <button type="button" className="hero-start-btn" onClick={() => navigate('/today')}>
+            <span>开始</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
           </button>
         </div>
-
-        <div className="focus-plan">
-          <div className="focus-plan-row">
-            <div className="focus-plan-meta">
-              <span className="focus-plan-stage">{plan.stage.label}</span>
-              <span className="focus-plan-days">
-                {plan.isFinished
-                  ? '基础期已收官'
-                  : plan.daysToCheckpoint === 0
-                    ? '今日节点验收'
-                    : `距验收(${plan.stage.endDate.slice(5)}) ${plan.daysToCheckpoint} 天`}
-              </span>
-            </div>
-            <button
-              type="button"
-              className="focus-plan-link"
-              onClick={() => navigate(`/test/${plan.stage.checkpointKey}`)}
-            >
-              去验收 ›
-            </button>
-          </div>
-          <div className="plan-progress-bar" aria-hidden="true">
+        <button
+          type="button"
+          className="hero-milestone-bar"
+          onClick={() => navigate(`/test/${plan.stage.checkpointKey}`)}
+        >
+          <span className="hero-milestone-track" aria-hidden="true">
             <span style={{ width: `${plan.percent}%` }} />
+          </span>
+          <span className="hero-milestone-cta">去验收 ›</span>
+        </button>
+      </section>
+
+      <section className="bento-stats-card" aria-label="学习概览">
+        <div className="bento-stats-row">
+          <div className="bento-ring-wrap" role="img" aria-label={`章节总进度 ${overall.percent}%，已答 ${overall.done} / ${overall.total} 题`}>
+            <ProgressRing percent={overall.percent} size={46} />
           </div>
+          <div className="bento-metric">
+            <span className="bento-num">{totalStats.answeredCount}</span>
+            <span className="bento-lbl">已答</span>
+          </div>
+          <div className="bento-metric">
+            <span className="bento-num">{totalStats.wrongCount}</span>
+            <span className="bento-lbl">错题</span>
+          </div>
+          <div className="bento-metric">
+            <span className="bento-num">{streak}</span>
+            <span className="bento-lbl">连学</span>
+          </div>
+        </div>
+        <div className="bento-streak-row" aria-label="近 7 天学习打卡">
+          {days7.map((d) => {
+            const level = d.answered >= 30 ? 'high' : d.answered >= 10 ? 'mid' : d.answered > 0 ? 'low' : 'none'
+            return (
+              <div key={d.key} className="bento-streak-day" title={`${d.key}：已答 ${d.answered} 题`}>
+                <span className={`bento-streak-bar level-${level}`} />
+                <span className="bento-streak-lbl">{d.weekday}</span>
+              </div>
+            )
+          })}
         </div>
       </section>
 
@@ -179,7 +170,7 @@ export default function Home() {
           </span>
           <span className="mock-entry-text">
             <strong>机考模拟</strong>
-            <span>75 题 · 150 分钟</span>
+            <span>75题 · 150分</span>
           </span>
           <span className="quick-entry-arrow" aria-hidden="true">›</span>
         </button>
@@ -214,7 +205,6 @@ export default function Home() {
       <section className="home-section" aria-labelledby="chapter-grid-title">
         <div className="section-head-row">
           <h2 className="section-title" id="chapter-grid-title">章节学习</h2>
-          <span className="section-hint">&lt;60% 红 · 60–70% 橙 · ≥70% 绿</span>
         </div>
         <div className="chapter-tabs" role="tablist" aria-label="按阶段筛选章节">
           {CHAPTER_TABS.map((t) => (
@@ -223,7 +213,7 @@ export default function Home() {
               type="button"
               role="tab"
               aria-selected={chapterTab === t.key}
-              className={`chip ${chapterTab === t.key ? 'active' : ''}`}
+              className={`seg-tab ${chapterTab === t.key ? 'active' : ''}`}
               onClick={() => setChapterTab(t.key)}
             >
               {t.label}
