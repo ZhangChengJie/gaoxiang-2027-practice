@@ -74,10 +74,8 @@ export default function Home() {
   return (
     <div className="page home-page">
       <header className="home-header">
-        <div className="home-greeting">
-          <span className="home-eyebrow">2705 考期 · 第 {plan.week}/{PLAN_TOTAL_WEEKS} 周</span>
-          <h1>高项二轮练习</h1>
-        </div>
+        <h1 className="sr-only">高项二轮练习</h1>
+        <span className="home-week-pill">2705 考期 · 第 {plan.week}/{PLAN_TOTAL_WEEKS} 周</span>
         <div className="home-header-actions">
           <button
             type="button"
